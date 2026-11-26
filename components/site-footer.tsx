@@ -112,7 +112,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom section-wrap">
         <span>© 2026 On-Eaglewings Group</span>
-        <span>TwineEngine · TwineCapital</span>
+        <span>TwineEngine · TwineCapital · Creative Studio</span>
         <nav className="footer-social" aria-label="Social media">
           {socialLinks.map(({ label, href, network }) => (
             <a

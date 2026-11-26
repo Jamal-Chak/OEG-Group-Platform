@@ -1,11 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "./project-data";
 import { ArrowIcon } from "./icons";
-import { ProjectVisual } from "./project-visual";
 import { ContactPanel } from "./page-sections";
 import { RepairDeskShowcase } from "./twineengine-showcase";
 import { MineralLinkShowcase } from "./minerallink-showcase";
 import { TwineCapitalShowcase } from "./twinecapital-showcase";
+
+const projectImages: Record<string, { src: string; alt: string }> = {
+  "repair-desk": {
+    src: "/images/repair-desk-pilot-preview.png",
+    alt: "Repair Desk pilot workspace — job management interface",
+  },
+  twinecapital: {
+    src: "/images/twinecapital-dashboard-preview.png",
+    alt: "TwineCapital financial management dashboard",
+  },
+  minerallink: {
+    src: "/images/minerallink-dashboard-preview.png",
+    alt: "MineralLink commodity intelligence platform",
+  },
+  "ember-gas": {
+    src: "/images/twineengine-app-preview.png",
+    alt: "TwineEngine digital platform — energy and technology systems",
+  },
+  tone4dmedia: {
+    src: "/images/creative-studio/social-carousel-campaign.jpg",
+    alt: "Creative social media campaign production",
+  },
+  "on-eaglewings-group": {
+    src: "/images/twinecapital-product-concept.png",
+    alt: "On-Eaglewings Group product and platform concept",
+  },
+};
 
 export function ProjectDetail({ project }: { project: Project }) {
   return (
@@ -29,7 +56,17 @@ export function ProjectDetail({ project }: { project: Project }) {
             </div>
           </div>
           <div className="project-detail-artwork">
-            <ProjectVisual slug={project.slug} />
+            {projectImages[project.slug] ? (
+              <div className="project-detail-img-frame">
+                <Image
+                  src={projectImages[project.slug].src}
+                  alt={projectImages[project.slug].alt}
+                  fill
+                  style={{ objectFit: "cover", objectPosition: "top left" }}
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                />
+              </div>
+            ) : null}
             <span>CONCEPT DIAGRAM · NOT A PRODUCT SCREEN</span>
           </div>
         </div>

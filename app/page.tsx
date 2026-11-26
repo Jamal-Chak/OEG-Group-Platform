@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BusinessCard } from "../components/business-card";
 import { businesses } from "../components/business-data";
@@ -38,50 +39,43 @@ function HeroArtwork() {
         <span>ENGINEERED FOR WHAT&apos;S NEXT</span>
         <span className="artwork-caption-line" />
       </div>
-      <svg
-        className="architecture-art"
-        fill="none"
-        viewBox="0 0 640 680"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient
-            id="structure"
-            x1="120"
-            x2="526"
-            y1="170"
-            y2="575"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#F7F7F4" stopOpacity=".88" />
-            <stop offset="1" stopColor="#C6A66B" stopOpacity=".44" />
-          </linearGradient>
-          <linearGradient
-            id="glow"
-            x1="307"
-            x2="421"
-            y1="198"
-            y2="557"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#C6A66B" stopOpacity=".18" />
-            <stop offset="1" stopColor="#C6A66B" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <circle cx="345" cy="355" r="220" stroke="#F7F7F4" strokeOpacity=".09" />
-        <circle cx="345" cy="355" r="171" stroke="#C6A66B" strokeOpacity=".22" />
-        <path d="M120 577h454M168 534h358M207 491h273M245 448h188" stroke="#F7F7F4" strokeOpacity=".13" />
-        <path d="M188 534V266l157-119 157 119v268M238 534V290l107-80 107 80v244M288 534V316l57-44 57 44v218" stroke="url(#structure)" strokeWidth="1.5" />
-        <path d="m188 266 157 112 157-112M238 290l107 80 107-80M288 316l57 43 57-43" stroke="#F7F7F4" strokeOpacity=".46" />
-        <path d="M345 210v324M238 370h214M188 400h314" stroke="#C6A66B" strokeOpacity=".42" />
-        <path d="M288 534V316l57-44 57 44v218H288Z" fill="url(#glow)" />
-        <path d="M345 359v175" stroke="#F7F7F4" strokeOpacity=".8" />
-        <circle cx="345" cy="359" r="4" fill="#C6A66B" />
-        <path d="M345 359 479 225M345 359l-125 85M345 359l153 78" stroke="#C6A66B" strokeOpacity=".42" strokeDasharray="3 7" />
-        <circle cx="479" cy="225" r="3" fill="#C6A66B" />
-        <circle cx="220" cy="444" r="3" fill="#C6A66B" />
-        <circle cx="498" cy="437" r="3" fill="#C6A66B" />
-      </svg>
+      <div className="hero-visual-mosaic">
+        <div className="hero-visual-frame hero-visual-frame--primary">
+          <Image
+            src="/images/twineengine-app-preview.png"
+            alt="TwineEngine software engineering and architecture platform preview"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 480px"
+            className="hero-visual-img"
+          />
+          <div className="hero-visual-scrim" />
+          <span className="hero-visual-tag">01 · TECHNOLOGY &amp; SYSTEMS</span>
+        </div>
+        <div className="hero-visual-frame hero-visual-frame--capital">
+          <Image
+            src="/images/twinecapital-dashboard-preview.png"
+            alt="TwineCapital financial technology and intelligence dashboard preview"
+            fill
+            priority
+            sizes="(max-width: 768px) 50vw, 260px"
+            className="hero-visual-img"
+          />
+          <div className="hero-visual-scrim" />
+          <span className="hero-visual-tag">02 · CAPITAL &amp; STRATEGY</span>
+        </div>
+        <div className="hero-visual-frame hero-visual-frame--industrial">
+          <Image
+            src="/images/minerallink-dashboard-preview.png"
+            alt="MineralLink industrial and mining sourcing platform preview"
+            fill
+            sizes="(max-width: 768px) 50vw, 240px"
+            className="hero-visual-img"
+          />
+          <div className="hero-visual-scrim" />
+          <span className="hero-visual-tag">03 · INDUSTRIAL &amp; MINING</span>
+        </div>
+      </div>
       <div className="artwork-index">
         <span>PEOPLE</span>
         <span>IDEAS</span>
@@ -291,14 +285,44 @@ export default function Home() {
             <br />
             <em>Work in progress.</em>
           </h2>
-        </div>
-        <div>
-          <p>
+          <p className="home-project-desc">
             Explore group initiatives and selected digital projects, with
             development status made clear.
           </p>
           <Link className="text-link" href="/projects">
             View the project portfolio <ArrowIcon />
+          </Link>
+        </div>
+        <div className="home-project-previews">
+          <Link className="home-project-thumb" href="/projects/minerallink">
+            <div className="home-project-thumb-img">
+              <Image
+                src="/images/minerallink-dashboard-preview.png"
+                alt="MineralLink B2B mineral sourcing platform interface preview"
+                fill
+                sizes="(max-width: 768px) 100vw, 280px"
+                className="home-thumb-cover"
+              />
+            </div>
+            <div className="home-project-thumb-meta">
+              <span>INDUSTRIAL &amp; MINING</span>
+              <strong>MineralLink</strong>
+            </div>
+          </Link>
+          <Link className="home-project-thumb" href="/projects/repair-desk">
+            <div className="home-project-thumb-img">
+              <Image
+                src="/images/repair-desk-pilot-preview.png"
+                alt="Repair Desk service enquiry workspace pilot preview"
+                fill
+                sizes="(max-width: 768px) 100vw, 280px"
+                className="home-thumb-cover"
+              />
+            </div>
+            <div className="home-project-thumb-meta">
+              <span>SERVICE WORKFLOW</span>
+              <strong>Repair Desk</strong>
+            </div>
           </Link>
         </div>
       </section>

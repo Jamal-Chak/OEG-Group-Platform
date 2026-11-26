@@ -8,6 +8,7 @@ const publicPaths = [
   "/businesses",
   "/businesses/twineengine",
   "/businesses/twinecapital",
+  "/businesses/creative-studio",
   "/projects",
   "/capabilities",
   "/partnerships",

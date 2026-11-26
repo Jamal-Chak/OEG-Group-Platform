@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "../../components/icons";
 import { ContactPanel, PageHero } from "../../components/page-sections";
@@ -16,6 +17,8 @@ const capabilityAreas = [
     description:
       "Custom software, websites and web applications, mobile applications and IT consulting. Work begins with understanding the problem and shaping a digital solution around it.",
     href: "/businesses/twineengine",
+    image: "/images/twineengine-app-preview.png",
+    imageAlt: "TwineEngine software architecture and engineering preview",
   },
   {
     number: "02",
@@ -24,6 +27,8 @@ const capabilityAreas = [
     description:
       "Accounting software, financial management, reporting and business financial workflows, with a long-term interest in more connected financial intelligence.",
     href: "/businesses/twinecapital",
+    image: "/images/twinecapital-dashboard-preview.png",
+    imageAlt: "TwineCapital financial management dashboard preview",
   },
   {
     number: "03",
@@ -32,6 +37,8 @@ const capabilityAreas = [
     description:
       "Process automation and connected systems that can help reduce repetitive work and make business processes more consistent.",
     href: "/businesses",
+    image: "/images/repair-desk-pilot-preview.png",
+    imageAlt: "Repair Desk structured service workflow platform preview",
   },
   {
     number: "04",
@@ -40,6 +47,8 @@ const capabilityAreas = [
     description:
       "A practical approach to exploring new technologies, digital products and ways to address changing business needs.",
     href: "/about",
+    image: "/images/minerallink-dashboard-preview.png",
+    imageAlt: "MineralLink B2B platform innovation preview",
   },
 ];
 
@@ -52,6 +61,13 @@ export default function CapabilitiesPage() {
         accent="around real needs."
         description="Our areas of focus span software, digital solutions, financial technology and the systems that support business."
         number="03"
+        visual={{
+          src: "/images/twineengine-app-preview.png",
+          alt: "Software engineering and digital systems architecture",
+          caption: "ENGINEERING · SYSTEMS · PLATFORMS",
+          secondarySrc: "/images/repair-desk-pilot-preview.png",
+          secondaryAlt: "Service workflow automation preview",
+        }}
       />
       <section className="capabilities-page section-wrap">
         <div className="capabilities-page-intro">
@@ -66,8 +82,17 @@ export default function CapabilitiesPage() {
         </div>
         <div className="capabilities-page-list">
           {capabilityAreas.map((area) => (
-            <article className="capability-page-item" key={area.number}>
+            <article className="capability-page-item capability-page-item--visual" key={area.number}>
               <span className="capability-number">{area.number}</span>
+              <div className="capability-page-thumb">
+                <Image
+                  src={area.image}
+                  alt={area.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 220px"
+                  className="home-thumb-cover"
+                />
+              </div>
               <div className="capability-page-content">
                 <p>{area.business}</p>
                 <h2>{area.title}</h2>

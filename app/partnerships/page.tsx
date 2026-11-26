@@ -50,6 +50,13 @@ export default function PartnershipsPage() {
         accent="work together."
         description="On-Eaglewings Group welcomes conversations with people and organizations interested in technology collaboration, product development and new business opportunities."
         number="04"
+        visual={{
+          src: "/images/minerallink-dashboard-preview.png",
+          alt: "B2B industrial and commercial partnership platform preview",
+          caption: "STRATEGIC · INDUSTRIAL · TECHNOLOGY",
+          secondarySrc: "/images/twinecapital-product-concept.png",
+          secondaryAlt: "Financial systems collaboration preview",
+        }}
       />
       <section className="partnerships-page section-wrap">
         <div className="partnerships-intro">

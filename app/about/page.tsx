@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "../../components/icons";
 import { ContactPanel, PageHero } from "../../components/page-sections";
@@ -38,6 +39,13 @@ export default function AboutPage() {
         accent="for forward thinking."
         description="On-Eaglewings Group brings together business initiatives focused on technology, innovation and practical solutions for business."
         number="01"
+        visual={{
+          src: "/images/twineengine-app-preview.png",
+          alt: "On-Eaglewings Group technology and digital systems architecture preview",
+          caption: "TECHNOLOGY · FINANCE · CREATIVE SYSTEMS",
+          secondarySrc: "/images/twinecapital-product-concept.png",
+          secondaryAlt: "TwineCapital financial operating system concept",
+        }}
       />
 
       <section className="about-intro section-wrap">
@@ -121,6 +129,53 @@ export default function AboutPage() {
           of businesses. It is a direction to work toward, not a claim of
           completed achievements.
         </p>
+        <div className="about-pillars-strip">
+          <Link className="about-pillar-card" href="/businesses/twineengine">
+            <div className="about-pillar-img">
+              <Image
+                src="/images/twineengine-app-preview.png"
+                alt="TwineEngine software engineering platform"
+                fill
+                sizes="(max-width: 768px) 100vw, 360px"
+                className="home-thumb-cover"
+              />
+            </div>
+            <div className="about-pillar-body">
+              <span>01 · ENGINEERING</span>
+              <strong>TwineEngine</strong>
+            </div>
+          </Link>
+          <Link className="about-pillar-card" href="/businesses/twinecapital">
+            <div className="about-pillar-img">
+              <Image
+                src="/images/twinecapital-dashboard-preview.png"
+                alt="TwineCapital financial intelligence dashboard"
+                fill
+                sizes="(max-width: 768px) 100vw, 360px"
+                className="home-thumb-cover"
+              />
+            </div>
+            <div className="about-pillar-body">
+              <span>02 · FINTECH</span>
+              <strong>TwineCapital</strong>
+            </div>
+          </Link>
+          <Link className="about-pillar-card" href="/businesses/creative-studio">
+            <div className="about-pillar-img">
+              <Image
+                src="/images/creative-studio/veloura-perfume-poster.jpg"
+                alt="OEG Creative Studio brand and advertising production"
+                fill
+                sizes="(max-width: 768px) 100vw, 360px"
+                className="home-thumb-cover"
+              />
+            </div>
+            <div className="about-pillar-body">
+              <span>03 · CREATIVE STUDIO</span>
+              <strong>OEG Creative Studio</strong>
+            </div>
+          </Link>
+        </div>
       </section>
       <ContactPanel
         eyebrow="LEARN MORE"

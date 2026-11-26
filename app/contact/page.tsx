@@ -41,6 +41,11 @@ export default function ContactPage() {
         accent="conversation."
         description="Whether your enquiry is about a group business, our areas of focus or a potential partnership, begin by identifying the topic that fits best."
         number="05"
+        visual={{
+          src: "/images/twinecapital-product-concept.png",
+          alt: "On-Eaglewings Group digital and corporate enquiry overview",
+          caption: "DIRECT ENQUIRIES · ATHOLBROOK, SOUTH AFRICA",
+        }}
       />
       <section className="contact-page section-wrap">
         <div className="contact-page-intro">

@@ -2,7 +2,7 @@ export type Business = {
   name: string;
   category: string;
   route: string;
-  theme: "engine" | "capital";
+  theme: "engine" | "capital" | "studio";
   summary: string;
   description: string;
   focus: string[];
@@ -51,5 +51,27 @@ export const businesses: Business[] = [
     ],
     purpose:
       "Explore a more intelligent financial operating system that brings useful financial tools and insight closer together.",
+  },
+  {
+    name: "OEG Creative Studio",
+    category: "Advertising & Creative Studio",
+    route: "/businesses/creative-studio",
+    theme: "studio",
+    summary:
+      "Where business gets creative. High-impact advertising, promotional campaigns, social media content and brand storytelling.",
+    description:
+      "OEG Creative Studio is the group's advertising and creative studio division, bringing vivid imagination, bold visual campaigns, and sharp commercial storytelling to modern businesses.",
+    focus: [
+      "Creative advertising & campaign design",
+      "Promotional videos & reels",
+      "Product advertising & visual content",
+      "Social media content creation",
+      "Brand identity & collateral design",
+      "Digital marketing creative assets",
+      "Creative direction & storytelling",
+      "Commercial brand campaigns",
+    ],
+    purpose:
+      "Bridge serious business capability with expressive, high-converting creative work — giving brands the bold ideas and polished content they need to stand out.",
   },
 ];

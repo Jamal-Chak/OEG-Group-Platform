@@ -17,6 +17,13 @@ export default function ProjectsPage() {
         accent="digital work."
         description="A portfolio of group initiatives, platform concepts and selected software or website projects, each shown with its current development status."
         number="06"
+        visual={{
+          src: "/images/minerallink-dashboard-preview.png",
+          alt: "MineralLink commodity intelligence dashboard",
+          caption: "PORTFOLIO · INITIATIVES · PLATFORM CONCEPTS",
+          secondarySrc: "/images/repair-desk-pilot-preview.png",
+          secondaryAlt: "Repair Desk pilot workspace preview",
+        }}
       />
       <section className="projects-intro section-wrap">
         <div>

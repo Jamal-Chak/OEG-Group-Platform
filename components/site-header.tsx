@@ -23,6 +23,7 @@ const businessLinks = [
   { label: "All businesses", href: "/businesses" },
   { label: "TwineEngine", href: "/businesses/twineengine" },
   { label: "TwineCapital", href: "/businesses/twinecapital" },
+  { label: "Creative Studio", href: "/businesses/creative-studio" },
 ];
 
 const mainLinks = [

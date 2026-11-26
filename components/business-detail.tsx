@@ -1,12 +1,101 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Business } from "./business-data";
-import { BusinessVisual } from "./business-card";
 import { ArrowIcon } from "./icons";
 import { ContactPanel, SectionHeading } from "./page-sections";
+import { CreativeStudioShowcase } from "./creativestudio-showcase";
 import { TwineCapitalShowcase } from "./twinecapital-showcase";
 import { TwineEngineShowcase } from "./twineengine-showcase";
 
 export function BusinessDetail({ business }: { business: Business }) {
+  if (business.theme === "studio") {
+    return (
+      <main id="main-content" className="studio-main">
+        <section
+          className="studio-hero"
+          aria-labelledby="business-title"
+        >
+          <div className="section-wrap studio-hero-grid">
+            <div className="studio-hero-copy">
+              <p className="studio-hero-eyebrow">
+                <span className="studio-hero-pulse" aria-hidden="true" />
+                <span>OEG CREATIVE STUDIO · ON-EAGLEWINGS GROUP</span>
+              </p>
+              <h1 id="business-title">
+                Where Business
+                <br />
+                <em>Gets Creative.</em>
+              </h1>
+              <p className="studio-hero-sub">
+                Bold ideas. Beautiful visuals. Advertising that gives your
+                business a reason to be noticed.
+              </p>
+              <div className="studio-hero-cta-row">
+                <a className="studio-btn studio-btn--orange" href="#portfolio">
+                  Explore Our Work <ArrowIcon diagonal />
+                </a>
+                <a
+                  className="studio-btn studio-btn--outline-light"
+                  href="#enquiry"
+                >
+                  Start a Project <ArrowIcon />
+                </a>
+              </div>
+            </div>
+
+            <div className="studio-hero-collage" aria-label="Advertising artwork showcase">
+              <div className="studio-collage-card studio-collage-card--main">
+                <Image
+                  src="/images/creative-studio/veloura-perfume-poster.jpg"
+                  alt="VELOURA luxury perfume advertising poster"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 420px"
+                  className="studio-cover-img"
+                />
+                <span className="studio-collage-tag">LUXURY ADVERTISING</span>
+              </div>
+              <div className="studio-collage-card studio-collage-card--top">
+                <Image
+                  src="/images/creative-studio/kuro-coffee-cup.jpg"
+                  alt="KURO specialty coffee cup campaign"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 50vw, 240px"
+                  className="studio-cover-img"
+                />
+                <span className="studio-collage-tag">FOOD &amp; BEVERAGE</span>
+              </div>
+              <div className="studio-collage-card studio-collage-card--bottom">
+                <Image
+                  src="/images/creative-studio/stratum-fashion-editorial.jpg"
+                  alt="STRATUM cobalt blue streetwear campaign"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 50vw, 240px"
+                  className="studio-cover-img"
+                />
+                <span className="studio-collage-tag">FASHION &amp; LIFESTYLE</span>
+              </div>
+              <div className="studio-collage-card studio-collage-card--accent">
+                <Image
+                  src="/images/creative-studio/social-carousel-campaign.jpg"
+                  alt="Social media multi-format promotional cards"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 220px"
+                  className="studio-cover-img"
+                />
+                <span className="studio-collage-tag">SOCIAL CAMPAIGNS</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <CreativeStudioShowcase />
+      </main>
+    );
+  }
+
   const isEngine = business.theme === "engine";
 
   return (
@@ -42,7 +131,25 @@ export function BusinessDetail({ business }: { business: Business }) {
             <span className="business-visual-label">
               {isEngine ? "DIGITAL SYSTEMS / 01" : "FINANCIAL INTELLIGENCE / 02"}
             </span>
-            <BusinessVisual theme={business.theme} />
+            <div className="business-hero-img-frame">
+              <Image
+                src={
+                  isEngine
+                    ? "/images/twineengine-app-preview.png"
+                    : "/images/twinecapital-dashboard-preview.png"
+                }
+                alt={
+                  isEngine
+                    ? "TwineEngine software engineering and architecture interface"
+                    : "TwineCapital financial intelligence dashboard interface"
+                }
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 480px"
+                className="page-hero-img"
+              />
+              <div className="page-hero-scrim" aria-hidden="true" />
+            </div>
             <span className="business-visual-caption">
               {isEngine
                 ? "ENGINEERING · PRODUCTS · AUTOMATION"

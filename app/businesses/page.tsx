@@ -13,10 +13,17 @@ export default function BusinessesPage() {
     <main id="main-content">
       <PageHero
         eyebrow="OUR BUSINESSES"
-        title="Two initiatives."
+        title="Distinct initiatives."
         accent="A shared direction."
-        description="TwineEngine and TwineCapital bring distinct perspectives to software, digital solutions and financial technology."
+        description="TwineEngine, TwineCapital and OEG Creative Studio bring distinct perspectives to software, financial technology and brand communication."
         number="02"
+        visual={{
+          src: "/images/twinecapital-dashboard-preview.png",
+          alt: "TwineCapital and group business platforms preview",
+          caption: "DIVISIONS · SOFTWARE · FINTECH · CREATIVE",
+          secondarySrc: "/images/minerallink-dashboard-preview.png",
+          secondaryAlt: "MineralLink industrial platform preview",
+        }}
       />
       <section className="business-overview section-wrap">
         <div className="business-overview-intro">

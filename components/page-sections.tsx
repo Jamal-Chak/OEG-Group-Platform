@@ -1,4 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
+
+export type PageHeroVisual = {
+  src: string;
+  alt: string;
+  caption: string;
+  secondarySrc?: string;
+  secondaryAlt?: string;
+};
 
 export function PageHero({
   eyebrow,
@@ -6,26 +15,60 @@ export function PageHero({
   accent,
   description,
   number,
+  visual,
 }: {
   eyebrow: string;
   title: string;
   accent: string;
   description: string;
   number: string;
+  visual?: PageHeroVisual;
 }) {
   return (
     <section className="page-hero" aria-labelledby="page-title">
-      <div className="section-wrap page-hero-inner">
-        <p className="section-label section-label--light">
-          <span className="section-label-number">{number}</span>
-          <span>{eyebrow}</span>
-        </p>
-        <h1 id="page-title">
-          {title}
-          <br />
-          <em>{accent}</em>
-        </h1>
-        <p className="page-hero-description">{description}</p>
+      <div
+        className={`section-wrap page-hero-inner${visual ? " page-hero-inner--with-visual" : ""}`}
+      >
+        <div className="page-hero-copy">
+          <p className="section-label section-label--light">
+            <span className="section-label-number">{number}</span>
+            <span>{eyebrow}</span>
+          </p>
+          <h1 id="page-title">
+            {title}
+            <br />
+            <em>{accent}</em>
+          </h1>
+          <p className="page-hero-description">{description}</p>
+        </div>
+        {visual && (
+          <div className="page-hero-visual">
+            <div className="page-hero-frame">
+              <Image
+                src={visual.src}
+                alt={visual.alt}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 460px"
+                className="page-hero-img"
+              />
+              <div className="page-hero-scrim" aria-hidden="true" />
+              <span className="page-hero-visual-caption">{visual.caption}</span>
+            </div>
+            {visual.secondarySrc && visual.secondaryAlt && (
+              <div className="page-hero-frame-secondary">
+                <Image
+                  src={visual.secondarySrc}
+                  alt={visual.secondaryAlt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 220px"
+                  className="page-hero-img"
+                />
+                <div className="page-hero-scrim" aria-hidden="true" />
+              </div>
+            )}
+          </div>
+        )}
       </div>
       <span className="page-hero-index" aria-hidden="true">
         OEG / {number}
